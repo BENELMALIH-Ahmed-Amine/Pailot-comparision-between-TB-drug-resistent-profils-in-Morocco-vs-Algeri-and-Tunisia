@@ -3,19 +3,25 @@ library(dplyr)
 
 options(timeout = 600)
 
-
 # 1. Read the accession list
 accessions <- read.table(here("data_raw", "accessions_to_download.txt"), header = FALSE)$V1
 
-  # Define the absolute path to your external hard drive (if you're using one)
-  # (Replace the path below with your actual drive path.
-ext_drive_path <- "/media/ahmedamine/NewVolume/MagribTB_Data"
+# If you wish to stop the download to continue later, define the accessions you need to skip
+#skip_list <- accessions[1:x]
+#cat(skip_list)
+# Keep only the accessions that are NOT in the skip list
 
-# 2. Create the output directory (if it doesn't exist)
-dir.create(ext_drive_path, showWarnings = FALSE)
+#accessions <- accessions[!accessions %in% skip_list]
 
-# 3. Select first 3 samples (a test batch)
-test_batch <- head(accessions)
+# 2. Define external drive path (Replace with your actual path)
+# NOTE: Do NOT use here() for external drives. Use an absolute path.
+data_dir <- "/media/.../DataUse/MagribTB_Data"
+
+# Create the output directory (if it doesn't exist)
+dir.create(data_dir, showWarnings = FALSE, recursive = TRUE)
+
+# 3. Select all samples (or test batch)
+test_batch <- accessions
 
 # 4. Loop through the test batch
 for (acc in test_batch) {
@@ -45,14 +51,15 @@ for (acc in test_batch) {
     }
     
     # Define the local filename
-    dest_file <- here(ext_drive_path, paste0(acc, "_", i, ".fastq.gz"))
+    # FIX: Use file.path() instead of here() for external drives
+    dest_file <- file.path(data_dir, paste0(acc, "_", i, ".fastq.gz"))
     
     # Download with wget method (-c resumes the download)
-    download.file(url, dest_file, method = "wget", extra = "-c")
+    download.file(url, dest_file, method = "wget", extra = "-c -q")
     
     # Store the timing in a text log file 
     cat("Downloaded:", basename(dest_file), "at", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n", 
-        file = here(ext_drive_path, "download_log.txt"), append = TRUE)
+        file = file.path(data_dir, "download_log.txt"), append = TRUE)
   }
 }
-cat("Test batch complete!\n")
+cat("Download complete!\n")
