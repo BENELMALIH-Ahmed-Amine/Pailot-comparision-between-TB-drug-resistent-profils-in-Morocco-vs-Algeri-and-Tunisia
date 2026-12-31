@@ -17,14 +17,16 @@ A pilot genomic survey of drug-resistance mutations in *Mycobacterium tuberculos
               + You can use ncbi or ena (based on your localisation).
   - [x] QC using fastp.
   - [x] Re-download error samples + redo QC.
-  - [x] Quarantine error and low quality samples
+  - [x] Quarantine error and low quality samples.
+  - [x] Class quarantined samples by country and year.
   
-- [ ] Step 3: Variant calling & annotation
+- [x] Step 3: Variant calling & annotation
   - [x] Install tb-profiler in an environment.
   - [x] Test - 3 samples.
   - [x] Run tb-proliler with 2h timeout.
-  - [x] Rerun tb-proliler on FAILD samples.
+  - [x] ×2 Rerun tb-proliler on FAILD samples (the code skips the succeeded ones).
   - [#] Rerun tb-proliler with Xh timeout (If you have large % of timeouts).
+  - [x] Class failed samples by country and year.
   
 - [ ] Step 4: Lineage assignment
 - [ ] Step 5: Presence/absence tables
@@ -60,3 +62,8 @@ A pilot genomic survey of drug-resistance mutations in *Mycobacterium tuberculos
 - *Sample Size:* This is a pilot study. The sample size (384) is too small for definitive population frequencies. Results will be reported as presence/absence and descriptive comparisons.
 - *Data Security:* Raw data will not be pushed to any public repository (GitHub) to respect data size limits and privacy.
 - *Quarantine:* Excluded: 24 fastp errors + 5 low QC = 29 samples.
+   Morocco Tunisia Algeria 
+     17      11       1 
+- *Samples tb-profiler failed to process:*
+Morocco Tunisia 
+     32       2 

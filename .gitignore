@@ -1,6 +1,7 @@
 # Data
 data_raw/
 data_processed/
+tb-profiler_errlogs/
 
 # RStudio user-specific files
 .Rproj.user/
