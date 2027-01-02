@@ -28,7 +28,9 @@ A pilot genomic survey of drug-resistance mutations in *Mycobacterium tuberculos
   - [#] Rerun tb-proliler with Xh timeout (If you have large % of timeouts).
   - [x] Class failed samples by country and year.
   
-- [ ] Step 4: Lineage assignment
+- [x] Step 4: Lineage assignment
+        N.B.: + Already done bu tb-profiler
+
 - [ ] Step 5: Presence/absence tables
 - [ ] Step 6: Comparative analysis (Morocco vs. Algeria+Tunisia)
 - [ ] Step 7: Machine learning proof-of-concept
@@ -42,7 +44,7 @@ A pilot genomic survey of drug-resistance mutations in *Mycobacterium tuberculos
 - `results/` — tables and figures
 - `docs/` — notes and manuscript
 
-- `DataUse/` — an external drive to handle about 700 GB.
+- `DataUse/` — 1TB external drive
 
 
 ## Log
@@ -55,6 +57,7 @@ A pilot genomic survey of drug-resistance mutations in *Mycobacterium tuberculos
 | Metadata cleaning | 384 unique samples retained (Morocco: 145, Algeria: 105, Tunisia: 134). |
 |---------------|----------------------------|
 | Test Download | Downloaded 3 test samples using SRA Toolkit to verify pipeline. |
+|---------------|----------------------------|
 
 
 ## Important Decisions & Caveats

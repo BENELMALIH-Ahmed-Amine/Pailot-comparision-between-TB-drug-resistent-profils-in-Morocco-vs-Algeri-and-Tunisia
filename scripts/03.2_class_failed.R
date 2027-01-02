@@ -2,9 +2,9 @@ library(stringr)
 
 # 0. Paths
 ref_csv     <- "~/Documents/FSR/Conférances/Hanta, Ebola & TB/MagribTB_Resistence2026/data_raw/samples_metadata.csv"
-out_csv     <- "/media/ahmedamine/DataUse/MagribTB_Data/failed_samples.csv"
 results_dir <- file.path("/media/ahmedamine/DataUse/MagribTB_Data/tb_profiler_results/results")
 qrnt_dir <- "/media/ahmedamine/DataUse/MagribTB_Data/fastq_quarantine"
+out_csv     <- "/media/ahmedamine/DataUse/MagribTB_Data/failed_profiler_samples.csv"
 
 
 # 1. Read the reference CSV

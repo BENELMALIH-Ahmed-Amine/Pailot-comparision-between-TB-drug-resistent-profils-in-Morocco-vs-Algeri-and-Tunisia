@@ -1,3 +1,5 @@
+===After downloading===
+
 ### set the work space
 ## create a folder named "qc" in the same parent with "fastq_files" folder, it should exist before runing the script.
 mkdir -p .../MagribTB_Data/qc
